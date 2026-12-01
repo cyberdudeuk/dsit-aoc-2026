@@ -1,0 +1,21 @@
+# Puzzle inputs: Advent of Code asks people not to share them (docs/05-what-not-to-commit.md)
+inputs/*
+!inputs/README.md
+
+# Secrets: never commit these
+.env
+.env.*
+*.cookie
+session.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and systems
+.DS_Store
+.idea/
+*.swp

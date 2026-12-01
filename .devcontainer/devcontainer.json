@@ -1,0 +1,12 @@
+{
+  "name": "Advent of Code (Python)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "python -m pip install --user -r requirements-dev.txt",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.testing.pytestEnabled": true }
+    }
+  }
+}

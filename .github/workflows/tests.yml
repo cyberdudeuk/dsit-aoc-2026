@@ -1,0 +1,31 @@
+name: Tests
+
+# Runs your tests on the worked examples every time you push. Read-only: it can't change your repository.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a full commit hash so they can't change underneath you (docs/07-going-further.md)
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check no puzzle input is committed
+        run: |
+          extra=$(git ls-files inputs | grep -v '^inputs/README.md$' || true)
+          if [ -n "$extra" ]; then echo "::error::Puzzle inputs are committed: $extra (see docs/05-what-not-to-commit.md)"; exit 1; fi
+      - name: Run the tests
+        run: python -m pytest

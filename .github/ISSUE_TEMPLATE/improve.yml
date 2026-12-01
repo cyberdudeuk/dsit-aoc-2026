@@ -1,0 +1,11 @@
+name: Suggest an improvement
+description: An idea to make the guide or template better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you change, and who would it help?
+    validations:
+      required: true

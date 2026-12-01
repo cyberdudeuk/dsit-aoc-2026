@@ -1,0 +1,29 @@
+name: I'm stuck with the guide
+description: Something in this guide is unclear, wrong or doesn't work for you.
+labels: ["help"]
+body:
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step?
+      options:
+        - "1: Set up GitHub"
+        - "2: Create your repository"
+        - "3: Choose where to code"
+        - "4: Your daily routine"
+        - "5: What not to commit"
+        - "6: Share and get help"
+        - "7: Going further"
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Paste error messages as text if you can.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Please don't paste puzzle inputs, tokens or your session cookie: this page is public."

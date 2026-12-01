@@ -1,0 +1,58 @@
+# DSIT Advent of Code 2026: code in the open
+
+A step-by-step starter for people in DSIT and across government taking part in [Advent of Code 2026](https://adventofcode.com/2026). Join in on Slack in `#all-dsit-aoc`.
+
+Advent of Code is a set of small programming puzzles, one a day from 1 December until mid-December. You can use any language. New puzzles unlock at **5am UK time** (midnight US Eastern).
+
+This repository does two jobs:
+
+1. It's a **guide**: if you've never used GitHub, you'll have your own public repository with your solutions in it by the end of day 1.
+2. It's a **template**: press **Use this template** and you get a ready-made repository with folders, tests, a safe `.gitignore` and automatic checks.
+
+Coding in the open is how [government is asked to work](https://www.gov.uk/service-manual/technology/making-source-code-open-and-reusable). Advent of Code is a low-stakes way to practise it.
+
+## The steps
+
+Take them in order. Each takes 5 to 15 minutes.
+
+| Step | What you'll do | Guide |
+|---|---|---|
+| 1 | Get a GitHub account and make it safe | [Set up GitHub](docs/01-set-up-github.md) |
+| 2 | Make your own repository from this template | [Create your repository](docs/02-create-your-repository.md) |
+| 3 | Choose where to write code: in the browser or on your machine | [Choose where to code](docs/03-choose-where-to-code.md) |
+| 4 | Solve a day: write, test, commit, push | [Your daily routine](docs/04-daily-routine.md) |
+| 5 | Keep puzzle inputs and anything private out of your repository | [What not to commit](docs/05-what-not-to-commit.md) |
+| 6 | Share your progress and help each other | [Share and get help](docs/06-share-and-get-help.md) |
+| 7 | Optional: branches, pull requests and code review | [Going further](docs/07-going-further.md) |
+
+Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-aoc`, or [open a help request](../../issues/new/choose).
+
+## Three rules that matter
+
+- **Never commit your puzzle input or the puzzle text.** Advent of Code asks people not to share them, and this template's `.gitignore` keeps the `inputs/` folder out of git for you.
+- **No secrets in code.** That covers your Advent of Code session cookie, tokens and passwords. Read [what not to commit](docs/05-what-not-to-commit.md).
+- **Solve it yourself.** Advent of Code asks people not to use AI to solve the puzzles. Using it to explain an error or a GitHub feature is a different thing. Check what our leaderboard expects in `#all-dsit-aoc`.
+
+## What's in the template
+
+```text
+inputs/            your puzzle inputs, kept out of git (see .gitignore)
+solutions/day00/   a worked example of the layout: solution.py and test_solution.py
+scripts/new_day.py makes the folder for a new day: python scripts/new_day.py 1
+.github/workflows/ runs your tests on every push, using the examples from the puzzle
+.devcontainer/     sets up GitHub Codespaces so you can code in the browser
+```
+
+The template uses Python because it's free, widely used in government and quick to start with. Use any language you like: keep the same `inputs/` and `solutions/dayNN/` layout and replace the test command in `.github/workflows/tests.yml`.
+
+## Effort and cost
+
+- **For you:** about 30 minutes to get set up, then a few minutes a day on git on top of the puzzle.
+- **Cost:** nothing. A personal GitHub account, public repositories, GitHub Actions on public repositories and the monthly Codespaces allowance for personal accounts are all free. Stop your codespace when you finish (step 3 explains how) and you'll stay well inside the allowance.
+- **To keep this guide running:** one person checking it at the start of each December, plus answering help requests.
+
+## Licence
+
+The code is released under the [MIT licence](LICENSE). The guide text is © Crown copyright, released under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+Advent of Code is made by Eric Wastl. This is an independent community guide, not affiliated with Advent of Code, and it contains no puzzle text or inputs.
