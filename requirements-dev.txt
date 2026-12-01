@@ -1,2 +1,2 @@
 # Test tools. Versions are pinned; Dependabot proposes updates (.github/dependabot.yml).
-pytest==8.4.2
+pytest==9.0.3
