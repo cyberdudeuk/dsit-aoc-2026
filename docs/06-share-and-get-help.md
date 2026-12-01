@@ -22,11 +22,11 @@ Reading other people's solutions after you've solved a day is one of the best wa
 
 ## Be kind
 
-Everyone is at a different stage, and some people are writing their first program. The [code of conduct](../CODE_OF_CONDUCT.md) applies in this repository and in the channel.
+Everyone is at a different stage, and some people are writing their first program. The [code of conduct](https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/CODE_OF_CONDUCT.md) applies in this repository and in the channel.
 
 ## Get help with this guide
 
-- Something unclear or broken? [Open a help request](../../../issues/new/choose).
-- Want to improve the guide? See [contributing](../CONTRIBUTING.md).
+- Something unclear or broken? [Open a help request](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose).
+- Want to improve the guide? See [contributing](https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/CONTRIBUTING.md).
 
 Next: [Going further](07-going-further.md)

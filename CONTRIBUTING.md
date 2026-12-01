@@ -8,7 +8,7 @@ Spotted a typo or a broken link? Press the pencil icon on the file, make the cha
 
 ## Bigger changes
 
-Open an [improvement suggestion](../../issues/new/choose) first, so we can agree the change before you write it.
+Open an [improvement suggestion](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose) first, so we can agree the change before you write it.
 
 ## House style
 

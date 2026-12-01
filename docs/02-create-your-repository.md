@@ -21,19 +21,27 @@ You now own a repository at `github.com/your-username/advent-of-code-2026`. Noth
 - **Actions tab:** the automatic checks. A green tick means your tests passed.
 - **Issues tab:** a to-do list. Some people open one issue per day and close it when they solve the puzzle.
 
-## 2.3 Make your first change in the browser
+## 2.3 Make it yours
 
-This is your first commit.
+Your copy starts with this guide's README and some files that only belong in the guide's repository. One command swaps them for a README about your solutions. It doesn't touch the guide in `docs/` or anything in `solutions/` or `inputs/`.
 
-1. Open `README.md` in your new repository and press the pencil icon (**Edit this file**).
-2. Replace the first heading with something like `# My Advent of Code 2026`, and add a line about which language you're using.
-3. Press **Commit changes…**, write a short message such as `Say hello`, and choose **Commit directly to the main branch**.
-4. Open the **Actions** tab and watch the check run. It should go green.
+Open your repository in Codespaces or on your machine (step 3 explains how), then run:
+
+```sh
+python scripts/make_it_mine.py "Your Name" python
+git add -A
+git commit -m "Make it mine"
+git push
+```
+
+Use your own name, and the language you plan to use. Open the **Actions** tab and watch the check run. It should go green.
+
+**Prefer to start in the browser?** Open `README.md` in your repository, press the pencil icon (**Edit this file**), change the first heading to something like `# My Advent of Code 2026`, then press **Commit changes…**. You can run the command above later.
 
 ## Done when
 
 - [ ] You have your own public repository made from the template.
-- [ ] You've made one commit.
+- [ ] You've made it yours, with at least one commit.
 - [ ] You've seen a green tick on the Actions tab.
 
 Next: [Choose where to code](03-choose-where-to-code.md)
