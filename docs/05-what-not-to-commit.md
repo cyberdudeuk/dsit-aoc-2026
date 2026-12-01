@@ -33,7 +33,7 @@ You don't need to: pasting takes seconds. If you do automate it, follow the [Adv
 
 - Download each input at most once, and cache it.
 - Set a User-Agent that identifies you and your repository.
-- Never request more than once every few minutes.
+- Keep requests rare: never loop or retry against the site.
 - Read the session cookie from an environment variable, never from a committed file.
 
 Next: [Share and get help](06-share-and-get-help.md)

@@ -25,7 +25,7 @@ Take them in order. Each takes 5 to 15 minutes.
 | 6 | Share your progress and help each other | [Share and get help](docs/06-share-and-get-help.md) |
 | 7 | Optional: branches, pull requests and code review | [Going further](docs/07-going-further.md) |
 
-Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-aoc`, or [open a help request](../../issues/new/choose).
+Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-aoc`, or [open a help request](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose) on the guide's repository.
 
 ## Three rules that matter
 
@@ -39,6 +39,7 @@ Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-
 inputs/            your puzzle inputs, kept out of git (see .gitignore)
 solutions/day00/   a worked example of the layout: solution.py and test_solution.py
 scripts/new_day.py makes the folder for a new day: python scripts/new_day.py 1
+scripts/make_it_mine.py  run once in your copy: swaps this README for one about your solutions
 .github/workflows/ runs your tests on every push, using the examples from the puzzle
 .devcontainer/     sets up GitHub Codespaces so you can code in the browser
 ```

@@ -1,5 +1,6 @@
 """Checks on the template itself, so a change to it can't quietly break what participants rely on."""
 import importlib.util
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -65,3 +66,55 @@ def test_the_made_solution_runs_and_asks_for_input(tmp_path):
 def test_no_puzzle_input_is_tracked():
     tracked = subprocess.run(["git", "ls-files", "inputs"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert tracked in ([], ["inputs/README.md"]), tracked
+
+
+def load_make_it_mine():
+    spec = importlib.util.spec_from_file_location("make_it_mine", ROOT / "scripts" / "make_it_mine.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def copy_of_template(tmp_path, remote):
+    copy = tmp_path / "copy"
+    shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+    subprocess.run(["git", "init", "-q"], cwd=copy, check=True)
+    subprocess.run(["git", "remote", "add", "origin", remote], cwd=copy, check=True)
+    (copy / "solutions" / "day01").mkdir()
+    (copy / "solutions" / "day01" / "solution.py").write_text("mine")
+    (copy / "inputs" / "day01.txt").write_text("my input")
+    return copy
+
+
+def test_make_it_mine_tidies_a_participants_copy(tmp_path):
+    copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
+    removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
+    assert set(removed) == {".github/ISSUE_TEMPLATE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
+    assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
+    assert (copy / "solutions" / "day01" / "solution.py").read_text() == "mine"      # their work is untouched
+    assert (copy / "inputs" / "day01.txt").exists() and (copy / "docs").is_dir()
+    assert (copy / ".github" / "workflows" / "tests.yml").exists()                    # checks still run
+
+
+def test_make_it_mine_refuses_to_run_in_the_guide_itself(tmp_path):
+    copy = copy_of_template(tmp_path, "https://github.com/cyberdudeuk/dsit-aoc-2026.git")
+    with pytest.raises(SystemExit):
+        load_make_it_mine().make_it_mine(copy, "Sam", "Python")
+    assert (copy / "CONTRIBUTING.md").exists()
+
+
+@pytest.mark.parametrize("bad", ["", "<script>", "x" * 61, "a\nb"])
+def test_make_it_mine_refuses_odd_names(tmp_path, bad):
+    copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
+    with pytest.raises(SystemExit):
+        load_make_it_mine().make_it_mine(copy, bad, "Python")
+
+
+def test_the_guide_never_links_to_a_file_make_it_mine_removes():
+    """After make_it_mine.py, docs/ must still work: no relative link to a file it deletes (found 1 Dec 2026)."""
+    import re
+    gone = load_make_it_mine().GUIDE_ONLY
+    broken = [(md.name, target) for md in (ROOT / "docs").glob("*.md")
+              for target in re.findall(r"\]\((\.\./[^)#]+)", md.read_text())
+              if any(target.removeprefix("../").startswith(g) for g in gone)]
+    assert broken == [], broken
