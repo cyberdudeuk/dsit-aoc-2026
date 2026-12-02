@@ -13,6 +13,7 @@
   --accent-3: #1d4e89;      /* ice blue: 8.2:1 on white */
   --gold: #8a5a00;
   --focus: #ffbf47;
+  --ink-red: #b3122e;
   --bg-1: #dbeafe; --bg-2: #dcfce7; --bg-3: #fde2e7; --bg-4: #ede9fe;
   --radius: clamp(18px, 2.4vw, 28px);
   --space: clamp(1rem, 2.5vw, 2rem);
@@ -26,6 +27,7 @@
   --glass: rgba(16, 26, 40, 0.55); --glass-strong: rgba(16, 26, 40, 0.78);
   --edge: rgba(255, 255, 255, 0.16); --edge-dark: rgba(255, 255, 255, 0.08);
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  --ink-red: #ff8fa0;
   --accent: #6ee7b7; --accent-2: #fda4af; --accent-3: #93c5fd; --gold: #fcd34d;
   --bg-1: #0b1d33; --bg-2: #062a1f; --bg-3: #2a0d1a; --bg-4: #1b1438;
 }
@@ -174,6 +176,32 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 
 .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
+
+
+/* GitHub for ~~Dummies~~ non-Nerds */
+.hero-side { display: grid; gap: 1rem; }
+.nn-card { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: center; padding: 1.1rem 1.3rem; text-decoration: none; color: var(--ink); transform: rotate(-1.2deg); transition: transform .25s ease; }
+.nn-card:hover { transform: rotate(0deg) translateY(-3px); }
+.avatar { width: 84px; height: 84px; grid-row: span 2; animation: bob 4s ease-in-out infinite; }
+.avatar.big { width: clamp(90px, 12vw, 130px); height: auto; }
+@keyframes bob { 50% { transform: translateY(-5px) rotate(3deg); } }
+.nn-title { font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem); font-weight: 800; line-height: 1.15; }
+.nn-struck { text-decoration: none; position: relative; color: var(--ink-soft); }
+.nn-struck::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: .14em; background: var(--ink-red); border-radius: 3px; transform: rotate(-6deg); }
+.ink { color: var(--ink-red); font-family: "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS", cursive; font-weight: 700; font-style: italic; display: inline-block; transform: rotate(-4deg) translateY(-.12em); }
+.nn-sub { font-size: .95em; color: var(--ink-soft); }
+.nn-go { color: var(--accent-3); font-weight: 700; white-space: nowrap; }
+.nn-wrap { padding: clamp(1.2rem, 3vw, 2.2rem); }
+.nn-head { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.nn-head > div { flex: 1 1 320px; } .nn-head p { color: var(--ink-soft); margin: 0; max-width: 62ch; }
+.nn-steps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .8rem; }
+.nn-step { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: start; padding: .9rem 1rem; border-radius: 18px; background: var(--glass-strong); border: 1px solid var(--edge); }
+.nn-n { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--accent); }
+:root.is-dark .nn-n { color: #062a1f; }
+.nn-step h3 { display: flex; gap: .5rem; align-items: center; margin: .15rem 0 .2rem; }
+.nn-step h3 svg { width: 22px; height: 22px; color: var(--accent-3); flex: none; }
+.nn-step p { margin: 0; color: var(--ink-soft); }
+@media (max-width: 560px) { .nn-step { grid-template-columns: auto 1fr; } .nn-step .badge { grid-column: 2; justify-self: start; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

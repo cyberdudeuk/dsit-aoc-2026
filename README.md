@@ -15,6 +15,8 @@ Coding in the open is how [government is asked to work](https://www.gov.uk/servi
 
 ## The steps
 
+**New to all this?** Start with [GitHub for ~~dummies~~ non-nerds](docs/00-github-for-non-nerds.md): click by click, no commands.
+
 Take them in order. Each takes 5 to 15 minutes. If you use OneDrive and SharePoint at work, [GitHub explained with OneDrive and SharePoint](docs/github-for-sharepoint-users.md) maps each idea to one you already know.
 
 | Step | What you'll do | Guide |
