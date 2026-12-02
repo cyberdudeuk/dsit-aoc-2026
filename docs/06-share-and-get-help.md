@@ -5,7 +5,7 @@
 ## Join the conversation
 
 - **Slack:** `#all-dsit-aoc` on DSIT Slack. Post your repository link, ask questions, and share approaches once people have had a chance to solve the day.
-- **Private leaderboard:** the join code is pinned in `#all-dsit-aoc`. Private leaderboards set their own rules on speed, languages and tools, so read the pinned message.
+- **Private leaderboard:** the join code is in the welcome post in `#all-dsit-aoc`. The DSIT challenge runs from 1 to 20 December, and the organisers post a link to each day's puzzle in the channel. Private leaderboards set their own rules on speed, languages and tools, so read the welcome post.
 
 ## Avoid spoilers
 
