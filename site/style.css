@@ -203,6 +203,15 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 .nn-step p { margin: 0; color: var(--ink-soft); }
 @media (max-width: 560px) { .nn-step { grid-template-columns: auto 1fr; } .nn-step .badge { grid-column: 2; justify-self: start; } }
 
+/* You already have the skills */
+.skills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--space); }
+.skill { padding: 1.2rem 1.3rem; transition: transform .25s ease; }
+.skill:hover { transform: translateY(-4px) rotate(-.5deg); }
+.skill p { margin: 0; }
+.skill .if { color: var(--ink-soft); }
+.skill .then { font-size: 1.3em; font-weight: 800; margin: .1rem 0 .5rem; }
+.skill .why { font-size: .92em; color: var(--ink-soft); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .garland .wire, .garland .branch { stroke-dashoffset: 0; }

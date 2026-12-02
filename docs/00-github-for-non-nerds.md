@@ -6,6 +6,19 @@ This guide is click by click, with no commands to type and no jargon you haven't
 
 **You'll need:** a web browser, an email address, your phone (for a sign-in code), and a cup of tea.
 
+## You already have the skills
+
+If you can…
+
+- **ride a bike**, you can **learn git**. Wobbly at first, then it becomes automatic. The template is your stabilisers, and you never really forget.
+- **follow a recipe**, you can **write code**. A program is a recipe: the ingredients are your input, the method is your code, and the dish is your answer.
+- **write an Excel formula**, you can **program**. =SUM(A1:A10) takes inputs, does something to them and gives an answer. That's exactly what a function is.
+- **press Save and look at Version history**, you can **commit**. A commit is a saved version with a note saying what changed.
+- **use Track Changes and ask a colleague to review**, you can **open a pull request**. Changes that are proposed, discussed, approved, then merged.
+- **keep a to-do list**, you can **use issues**. One item per job, ticked off when it's done. A commit can even tick it for you.
+- **do a jigsaw, sudoku or crossword**, you can **solve the puzzles**. Break the problem into pieces, start with the edges, and check against the example.
+- **write a clear email subject line**, you can **write a commit message**. Short, specific and useful to someone reading it months later.
+
 ## 1. Make your GitHub account (10 minutes)
 
 1. Go to **github.com/signup**.
