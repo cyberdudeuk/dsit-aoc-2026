@@ -13,6 +13,20 @@ This repository does two jobs:
 
 Coding in the open is how [government is asked to work](https://www.gov.uk/service-manual/technology/making-source-code-open-and-reusable). Advent of Code is a low-stakes way to practise it.
 
+## What DSIT AoC 2026 is
+
+DSIT AoC 2026 is DSIT's own run of Advent of Code 2026. Everyone gets the same puzzles; DSIT adds a private leaderboard, a Slack channel and this guide.
+
+- **Advent of Code** is made by Eric Wastl and has run every December since 2015. It's free. Since 2025 there have been 12 puzzles and no global leaderboard, only private ones.
+- **DSIT's version** has had its own Slack and private leaderboard since at least December 2024. This year the DSIT Advent of Code Challenge runs **1 to 20 December**, with daily puzzles, the `#all-dsit-aoc` channel for spoiler-free chat, and an edible prize for the leaderboard winner. Daily links go up in Slack and in the directorate's Teams channel.
+- **Why we're doing it**
+  - *Purpose:* build coding and problem-solving confidence across DSIT, in a fun, low-pressure way.
+  - *Aims:* make coding feel approachable for anyone, and make GitHub feel as ordinary as SharePoint.
+  - *Goals:* more people coding in the open, and more people able to review and approve each other's work.
+  - *Objectives:* by the end of December, everyone taking part has their own public repository, commits on the days they play, gets green ticks from the automatic checks, and has reviewed at least one pull request.
+- **How it joins up with the [GitHub Repos Asset Catalogue](https://cyberdudeuk.github.io/github-repos-asset-catalogue/)**: the catalogue started as an inventory of the code our directorate keeps on GitHub, so it can be found, reused and looked after rather than built again. Both follow the same idea: [use GitHub](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html) and [make new source code open](https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open). The catalogue shows what exists; AoC builds the skills to work with it.
+- **AI is out for the puzzles.** AI coding assistants such as GitHub Copilot can explain code, suggest lines, write tests and review pull requests, and this year's One Big Thing, AI in Action, is about using tools like these at work. But Advent of Code's maker asks people not to use AI to solve the puzzles, and DSIT's welcome post asks the same. Solve each day yourself, turn off Copilot suggestions in your AoC repository while you do, and never paste puzzle text or your input into an AI tool. Once you've solved a day, using AI to explain another approach is a fair way to learn the tools.
+
 ## The steps
 
 **New to all this?** Start with [GitHub for ~~dummies~~ non-nerds](docs/00-github-for-non-nerds.md): click by click, no commands.

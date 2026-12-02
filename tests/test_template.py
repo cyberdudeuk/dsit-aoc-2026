@@ -141,3 +141,35 @@ def test_struck_words_are_announced_as_crossed_out():
     html = (ROOT / "site" / "index.html").read_text()
     struck = re.findall(r"<s\b[^>]*>(.*?)</s>", html)
     assert struck and all("crossed out" in s for s in struck), struck
+
+
+def test_the_page_explains_what_dsit_aoc_is_before_the_steps():
+    """The front page assumed everyone knew what 'DSIT AoC 2026' meant (found 2 Dec 2026)."""
+    html = (ROOT / "site" / "index.html").read_text()
+    about = html.find('id="about"')
+    assert about != -1 and about < html.find('id="non-nerds"') and about < html.find('id="steps"')
+    assert 'href="#about"' in html[:about]                       # reachable from the hero and the menu
+    section = html[about:html.find("</section>", about)]
+    for needed in ("Purpose", "Aims", "Goals", "Objectives", "1 to 20 December",
+                   "github-repos-asset-catalogue", "AI-free", "Eric Wastl"):
+        assert needed in section, needed
+
+
+def test_published_words_never_use_the_old_directorate_name_or_an_email():
+    """The directorate's old name must not appear, and contact is by form only (standing rules)."""
+    import re
+    files = [ROOT / "README.md", *ROOT.glob("site/*.html"), *ROOT.glob("docs/*.md")]
+    for f in files:
+        text = f.read_text()
+        assert "OCDO" not in text and "Chief Data Officer" not in text, f
+        emails = [e for e in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
+                  if not e.endswith("@users.noreply.github.com")]   # GitHub's placeholder address is fine
+        assert not emails, (f, emails)
+
+
+def test_the_menu_hides_before_it_can_push_the_theme_button_off_the_bar():
+    """At 1100px the seven-item menu pushed the theme button outside the bar (found 2 Dec 2026)."""
+    import re
+    css = (ROOT / "site" / "style.css").read_text()
+    m = re.search(r"@media \(max-width: (\d+)px\) \{ nav\.top \{ display: none; \} \}", css)
+    assert m and int(m.group(1)) >= 1240, m and m.group(1)
