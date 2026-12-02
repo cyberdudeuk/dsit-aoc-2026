@@ -89,7 +89,7 @@ def copy_of_template(tmp_path, remote):
 def test_make_it_mine_tidies_a_participants_copy(tmp_path):
     copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
     removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
-    assert set(removed) == {".github/ISSUE_TEMPLATE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
+    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
     assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
     assert (copy / "solutions" / "day01" / "solution.py").read_text() == "mine"      # their work is untouched
     assert (copy / "inputs" / "day01.txt").exists() and (copy / "docs").is_dir()
@@ -118,3 +118,18 @@ def test_the_guide_never_links_to_a_file_make_it_mine_removes():
               for target in re.findall(r"\]\((\.\./[^)#]+)", md.read_text())
               if any(target.removeprefix("../").startswith(g) for g in gone)]
     assert broken == [], broken
+
+
+def test_the_page_workflow_only_runs_in_the_guide_repo():
+    """A participant's copy must never try to publish Pages: it would fail and show a red cross on day 1."""
+    text = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
+    assert "if: github.repository == 'cyberdudeuk/dsit-aoc-2026'" in text
+
+
+def test_the_page_loads_nothing_from_other_sites():
+    """The page's security policy allows only its own files; no external scripts, fonts or images."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    assert "default-src 'none'; script-src 'self'" in html
+    assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
+    assert "<script>" not in html                         # no inline scripts

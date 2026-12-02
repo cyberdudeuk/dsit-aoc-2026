@@ -2,6 +2,8 @@
 
 A step-by-step starter for people in DSIT and across government taking part in [Advent of Code 2026](https://adventofcode.com/2026). Join in on Slack in `#all-dsit-aoc`.
 
+**Prefer a web page?** The same guide, with a progress checklist: [cyberdudeuk.github.io/dsit-aoc-2026](https://cyberdudeuk.github.io/dsit-aoc-2026/).
+
 Advent of Code is a set of small programming puzzles, one a day from 1 December until mid-December. You can use any language. New puzzles unlock at **5am UK time** (midnight US Eastern).
 
 This repository does two jobs:
@@ -13,7 +15,7 @@ Coding in the open is how [government is asked to work](https://www.gov.uk/servi
 
 ## The steps
 
-Take them in order. Each takes 5 to 15 minutes.
+Take them in order. Each takes 5 to 15 minutes. If you use OneDrive and SharePoint at work, [GitHub explained with OneDrive and SharePoint](docs/github-for-sharepoint-users.md) maps each idea to one you already know.
 
 | Step | What you'll do | Guide |
 |---|---|---|
@@ -42,6 +44,7 @@ scripts/new_day.py makes the folder for a new day: python scripts/new_day.py 1
 scripts/make_it_mine.py  run once in your copy: swaps this README for one about your solutions
 .github/workflows/ runs your tests on every push, using the examples from the puzzle
 .devcontainer/     sets up GitHub Codespaces so you can code in the browser
+site/              the guide's web page (make_it_mine.py removes it from your copy)
 ```
 
 The template uses Python because it's free, widely used in government and quick to start with. Use any language you like: keep the same `inputs/` and `solutions/dayNN/` layout and replace the test command in `.github/workflows/tests.yml`.
