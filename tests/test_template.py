@@ -133,3 +133,11 @@ def test_the_page_loads_nothing_from_other_sites():
     assert "default-src 'none'; script-src 'self'" in html
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "<script>" not in html                         # no inline scripts
+
+
+def test_struck_words_are_announced_as_crossed_out():
+    """Screen readers ignore strikethrough, so 'GitHub for Dummies non-Nerds' was read as an insult (found 2 Dec 2026)."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    struck = re.findall(r"<s\b[^>]*>(.*?)</s>", html)
+    assert struck and all("crossed out" in s for s in struck), struck
