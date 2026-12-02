@@ -13,6 +13,14 @@ This repository does two jobs:
 
 Coding in the open is how [government is asked to work](https://www.gov.uk/service-manual/technology/making-source-code-open-and-reusable). Advent of Code is a low-stakes way to practise it.
 
+## Learn it. Do it. Prove it.
+
+This guide is part of a wider push to make everyone in government, in every profession, confident with GitHub:
+
+1. **Learn it:** [GitHub for ~~dummies~~ non-nerds](docs/00-github-for-non-nerds.md), click by click.
+2. **Do it:** Advent of Code in the open, following the steps below.
+3. **Prove it:** a free GitHub certification through Get Tech Certified, open until 31 December 2026. See [Prove it: get certified](docs/09-prove-it-get-certified.md), which also covers One Big Thing 2026 (AI in Action) and what GitHub can do for each profession.
+
 ## What DSIT AoC 2026 is
 
 DSIT AoC 2026 is DSIT's own run of Advent of Code 2026. Everyone gets the same puzzles; DSIT adds a private leaderboard, a Slack channel and this guide.
@@ -43,6 +51,7 @@ Take them in order. Each takes 5 to 15 minutes. If you use OneDrive and SharePoi
 | 6 | Share your progress and help each other | [Share and get help](docs/06-share-and-get-help.md) |
 | 7 | Optional: branches, pull requests and code review | [Going further](docs/07-going-further.md) |
 | 8 | Review and approve others' work, and use GitHub to collaborate on more than code | [Review, approve and collaborate](docs/08-review-and-collaborate.md) |
+| 9 | Optional: prove it with a free GitHub certification | [Prove it: get certified](docs/09-prove-it-get-certified.md) |
 
 Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-aoc`, or [open a help request](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose) on the guide's repository.
 

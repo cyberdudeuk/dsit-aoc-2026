@@ -220,6 +220,43 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
 .rev dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: .4rem 0 0; }
 .rev dt { font-weight: 700; } .rev dd { margin: 0; color: var(--ink-soft); }
 
+/* Learn it, do it, prove it */
+.campaign { margin-top: var(--space); }
+.camp-wrap { padding: clamp(1.4rem, 3vw, 2.4rem); position: relative; overflow: hidden; }
+.camp-wrap::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 60%; aspect-ratio: 1; background: radial-gradient(circle, color-mix(in srgb, var(--gold) 28%, transparent), transparent 65%); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
+.camp-eyebrow { margin: 0 0 .4rem; }
+.camp-title { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 .6rem; letter-spacing: -.02em; }
+.camp-title span { display: inline-block; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
+.camp-title span:nth-child(2) { animation-delay: .6s; } .camp-title span:nth-child(3) { animation-delay: 1.2s; }
+@keyframes sheen { 50% { background-position: 100% 0; } }
+.camp-lead { max-width: 62ch; color: var(--ink-soft); margin: 0 0 1.2rem; }
+.camp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space); counter-reset: none; position: relative; }
+.camp-step a { display: grid; gap: .35rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: 18px; background: var(--glass-strong); color: var(--ink); text-decoration: none; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); transition: transform .25s ease, box-shadow .25s ease; }
+.camp-step a:hover, .camp-step a:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 14%, transparent); }
+.camp-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); animation: bob 4s ease-in-out infinite; }
+.camp-step:nth-child(2) .camp-icon { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); animation-delay: .5s; }
+.camp-step:nth-child(3) .camp-icon { background: linear-gradient(135deg, var(--gold), var(--accent-2)); animation-delay: 1s; }
+.camp-icon svg { width: 28px; height: 28px; }
+.camp-k { font-weight: 800; font-size: 1.15em; }
+.camp-d { color: var(--ink-soft); font-size: .95em; }
+.camp-chips { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.camp-chips li { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; background: var(--glass-strong); font-size: .9em; font-weight: 600; }
+.camp-chips svg { width: 18px; height: 18px; color: var(--accent); }
+.prove-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space); }
+.prove-card { padding: 1.4rem; }
+.prove-card.main { grid-column: 1 / -1; }
+.prove-card > svg { width: 34px; height: 34px; }
+.prove-card h3 { margin: .4rem 0 .5rem; }
+.prove-card p, .prove-card li { color: var(--ink-soft); }
+.certs { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .7rem; }
+.certs li { padding: .8rem .9rem; border-radius: 14px; background: var(--glass-strong); }
+.certs strong { display: block; color: var(--ink); }
+.lvl { display: block; width: fit-content; margin: .3rem 0 .35rem; padding: .05rem .55rem; border-radius: 999px; font-size: .78em; font-weight: 700; background: color-mix(in srgb, var(--gold) 30%, transparent); color: var(--ink); }
+.note { font-size: .92em; border-left: 4px solid var(--gold); padding-left: .7rem; }
+.profs { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space); }
+.prof { padding: 1.1rem 1.2rem; }
+.prof h3 { margin: 0 0 .35rem; font-size: 1.05em; }
+.prof p { margin: 0; color: var(--ink-soft); font-size: .94em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .garland .wire, .garland .branch { stroke-dashoffset: 0; }
