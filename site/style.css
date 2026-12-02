@@ -78,7 +78,7 @@ nav.top a { display: block; padding: .35rem .75rem; border-radius: 999px; text-d
 nav.top a:hover { background: var(--glass-strong); }
 .theme-toggle { border: 1px solid var(--edge); background: var(--glass-strong); color: var(--ink); border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .9em; cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
 .theme-toggle svg { width: 18px; height: 18px; }
-@media (max-width: 1080px) { nav.top { display: none; } }
+@media (max-width: 1240px) { nav.top { display: none; } }
 
 main > section { margin-block: clamp(2rem, 6vw, 5rem); }
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); align-items: center; padding: clamp(1.4rem, 4vw, 3.2rem); }
@@ -227,4 +227,20 @@ footer.site ul { margin: 0; padding-left: 1.1rem; }
   .js-reveal .reveal { opacity: 1; transform: none; }
   .snow { display: none; }
 }
+.newhere { margin: .6rem 0 0; }
+.newhere a { font-weight: 600; }
+.newhere svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; margin-left: .2rem; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space); }
+.about-card { padding: 1.4rem; }
+.about-card > svg { width: 34px; height: 34px; }
+.about-card h3 { margin: .4rem 0 .5rem; }
+.about-card h4 { margin: 0 0 .35rem; }
+.about-card p, .about-card li { color: var(--ink-soft); }
+.about-card.wide { grid-column: 1 / -1; }
+main section[id] { scroll-margin-top: 6rem; }
+.about-card .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.2rem; }
+.aims { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .45rem .9rem; }
+.aims dt { font-weight: 800; color: var(--ink); }
+.aims dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 420px) { .aims { grid-template-columns: 1fr; } .aims dd { margin-bottom: .4rem; } }
 @media print { .liquid, .snow, header.top { display: none; } .glass { background: #fff; box-shadow: none; backdrop-filter: none; } }

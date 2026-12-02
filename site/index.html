@@ -23,6 +23,10 @@
 <symbol id="i-chat" viewBox="0 0 32 32"><path d="M5 7h18a3 3 0 013 3v9a3 3 0 01-3 3h-9l-6 5v-5H5a3 3 0 01-3-3v-9a3 3 0 013-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10" cy="14.5" r="1.6" fill="currentColor"/><circle cx="15" cy="14.5" r="1.6" fill="currentColor"/><circle cx="20" cy="14.5" r="1.6" fill="currentColor"/></symbol>
 <symbol id="i-branch" viewBox="0 0 32 32"><circle cx="9" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="25" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 10v12M23 15c0 5-6 5-12 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-folder" viewBox="0 0 32 32"><path d="M4 9a2 2 0 012-2h7l3 3h10a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 18h10M16 13v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-link" viewBox="0 0 32 32"><path d="M13 19l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 9l2-2a5 5 0 017 7l-2 2M18 23l-2 2a5 5 0 01-7-7l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-bot" viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 5v5M3 16v4M29 16v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/><path d="M12 21.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
@@ -44,7 +48,7 @@
   <div class="bar glass">
     <a class="brand" href="#main"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg>DSIT AoC 2026</a>
     <nav class="top" aria-label="On this page"><ul>
-      <li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#skills">Your skills</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">SharePoint analogy</a></li><li><a href="#review">Review</a></li><li><a href="#faq">Questions</a></li>
+      <li><a href="#about">What it is</a></li><li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#skills">Your skills</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">SharePoint</a></li><li><a href="#review">Review</a></li><li><a href="#faq">Questions</a></li>
     </ul></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span><span class="visually-hidden"> theme: switch</span></button>
   </div>
@@ -56,6 +60,7 @@
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> Advent of Code 2026 is on</span>
       <h1 id="title">Code in the open <span class="grad">this December</span></h1>
       <p class="lead">A friendly, step-by-step start with GitHub for everyone in <strong>#all-dsit-aoc</strong>. No experience needed, nothing to install, and nothing to pay.</p>
+      <p class="newhere"><a href="#about">New to this? What DSIT AoC 2026 is, and why it's AI-free <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/cyberdudeuk/dsit-aoc-2026/generate">Use the template <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn secondary" href="#steps"><svg aria-hidden="true"><use href="#i-play"/></svg> See the 8 steps</a>
@@ -86,6 +91,40 @@
       </svg>
       <figcaption class="visually-hidden">Each bauble is one commit. The lower loop is a branch merged back through a pull request.</figcaption>
     </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="what-h">
+    <div class="section-head reveal"><div><h2 id="what-h">New here? What DSIT AoC 2026 is</h2><p>DSIT AoC 2026 is DSIT's own run of <strong>Advent of Code 2026</strong>: the same puzzles as everyone else, plus a DSIT leaderboard, a Slack channel and this guide to doing it all on GitHub.</p></div></div>
+    <div class="about-grid">
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg><h3>Advent of Code, the short version</h3>
+        <p>An advent calendar of small programming puzzles, one a day from 1 December, made by Eric Wastl since 2015. It's free, you can use any language, and you don't need a computer science background. Each puzzle has two parts, and the second builds on the first.</p>
+        <p>Since 2025 there have been 12 puzzles, so it ends mid-December, and the global leaderboard has gone. Only private ones remain, like ours. <a href="https://adventofcode.com/2026/about">About Advent of Code</a></p></article>
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-clock"/></svg><h3>DSIT's version, and a bit of history</h3>
+        <p>DSIT colleagues have had their own Advent of Code Slack and private leaderboard since at least December 2024. This year the <strong>DSIT Advent of Code Challenge runs 1 to 20 December</strong>. You get the daily puzzles, the <strong>#all-dsit-aoc</strong> Slack channel to swap approaches without spoilers, and a private DSIT leaderboard with an edible prize for the winner.</p>
+        <p>Daily puzzle links go up in Slack and in the directorate's Teams channel. Everyone's welcome, from first-timers to seasoned coders.</p></article>
+      <article class="glass about-card reveal"><svg aria-hidden="true" style="color:var(--accent-3)"><use href="#i-target"/></svg><h3>Why we're doing it</h3>
+        <dl class="aims">
+          <dt>Purpose</dt><dd>Build coding and problem-solving confidence across DSIT, in a fun, low-pressure way.</dd>
+          <dt>Aims</dt><dd>Make coding feel approachable for anyone, and make GitHub feel as ordinary as SharePoint.</dd>
+          <dt>Goals</dt><dd>More people coding in the open, and more people able to review and approve each other's work.</dd>
+          <dt>Objectives</dt><dd>By the end of December, everyone taking part has their own public repository, commits on the days they play, gets green ticks from the automatic checks, and has reviewed at least one pull request.</dd>
+        </dl></article>
+      <article class="glass about-card wide reveal"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-link"/></svg><h3>How it joins up with the GitHub Repos Asset Catalogue</h3>
+        <div class="two"><p>The <a href="https://cyberdudeuk.github.io/github-repos-asset-catalogue/">GitHub Repos Asset Catalogue</a> started as an inventory of the code our directorate already keeps on GitHub, so it can be found, reused and looked after rather than built again. It has since grown into a catalogue of UK public sector code.</p>
+        <p>Both come from the same idea: <a href="https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html">use GitHub</a> and <a href="https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open">make new source code open</a>. The catalogue shows what already exists. AoC builds the skills to work with it: finding a repo, reading code, raising an issue and reviewing a pull request. Everyone who gets comfortable here is one more possible reviewer or contributor for the code it lists.</p></div></article>
+      <article class="glass about-card wide reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-bot"/></svg><h3>AI tools: what's possible, and why AoC is AI-free</h3>
+        <div class="two">
+          <div><h4>What AI coding assistants can do</h4>
+          <p>Tools like GitHub Copilot can explain a piece of code, suggest the next few lines, write tests, review a pull request and turn a plain-English description into a first draft. This year's One Big Thing, <a href="https://moderncivilservice.campaign.gov.uk/">AI in Action</a>, is about putting tools like these to work in our jobs.</p></div>
+          <div><h4>Why we leave them out of Advent of Code</h4>
+          <p>Advent of Code's maker asks people not to use AI to solve the puzzles, and DSIT's welcome post asks the same. The puzzles are written for people to enjoy, and the learning is in the thinking. So:</p>
+          <ul>
+            <li>Solve each puzzle yourself. If you have Copilot, turn off its suggestions in your AoC repository while you solve, from the Copilot menu in the status bar.</li>
+            <li>Once you've solved a day, asking AI to explain a different approach or tidy your tests is a good way to learn how these tools work, without spoiling anything.</li>
+            <li>Never paste the puzzle text or your input into an AI tool. They aren't yours to share.</li>
+          </ul></div>
+        </div></article>
     </div>
   </section>
 
