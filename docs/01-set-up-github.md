@@ -2,7 +2,7 @@
 
 [Back to the steps](../README.md#the-steps) · Next: [Create your repository](02-create-your-repository.md)
 
-GitHub is a website that stores code and its history. Git is the tool that records that history. You'll use GitHub in the browser for most of this guide.
+GitHub is a website that stores code and its history. Git is the tool that records that history. Think of it as SharePoint for code: [here's the comparison](github-for-sharepoint-users.md). You'll use GitHub in the browser for most of this guide.
 
 ## 1.1 Make an account (or use the one you have)
 
