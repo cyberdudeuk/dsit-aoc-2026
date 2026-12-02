@@ -28,6 +28,7 @@ Take them in order. Each takes 5 to 15 minutes. If you use OneDrive and SharePoi
 | 5 | Keep puzzle inputs and anything private out of your repository | [What not to commit](docs/05-what-not-to-commit.md) |
 | 6 | Share your progress and help each other | [Share and get help](docs/06-share-and-get-help.md) |
 | 7 | Optional: branches, pull requests and code review | [Going further](docs/07-going-further.md) |
+| 8 | Review and approve others' work, and use GitHub to collaborate on more than code | [Review, approve and collaborate](docs/08-review-and-collaborate.md) |
 
 Stuck? Look at the [frequently asked questions](docs/faq.md), ask in `#all-dsit-aoc`, or [open a help request](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new/choose) on the guide's repository.
 
