@@ -27,6 +27,10 @@
 <symbol id="i-target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></symbol>
 <symbol id="i-link" viewBox="0 0 32 32"><path d="M13 19l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 9l2-2a5 5 0 017 7l-2 2M18 23l-2 2a5 5 0 01-7-7l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-bot" viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 5v5M3 16v4M29 16v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/><path d="M12 21.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 32 32"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-badge" viewBox="0 0 32 32"><circle cx="16" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 18l-3 10 8-4 8 4-3-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-people" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="22" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M3 26c0-5 4-8 8-8s8 3 8 8M18 25c.5-4 3-6 5-6 3 0 6 2 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
@@ -48,7 +52,7 @@
   <div class="bar glass">
     <a class="brand" href="#main"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg>DSIT AoC 2026</a>
     <nav class="top" aria-label="On this page"><ul>
-      <li><a href="#about">What it is</a></li><li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#skills">Your skills</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">SharePoint</a></li><li><a href="#review">Review</a></li><li><a href="#faq">Questions</a></li>
+      <li><a href="#campaign">Learn · Do · Prove</a></li><li><a href="#about">What it is</a></li><li><a href="#non-nerds">Non-nerds</a></li><li><a href="#steps">Steps</a></li><li><a href="#prove">Certify</a></li><li><a href="#professions">Professions</a></li><li><a href="#faq">Questions</a></li>
     </ul></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span><span class="visually-hidden"> theme: switch</span></button>
   </div>
@@ -91,6 +95,24 @@
       </svg>
       <figcaption class="visually-hidden">Each bauble is one commit. The lower loop is a branch merged back through a pull request.</figcaption>
     </figure>
+    </div>
+  </section>
+
+  <section id="campaign" class="campaign" aria-labelledby="camp-h">
+    <div class="glass camp-wrap reveal">
+      <p class="eyebrow camp-eyebrow">The campaign</p>
+      <h2 id="camp-h" class="camp-title"><span>Learn it.</span> <span>Do it.</span> <span>Prove it.</span></h2>
+      <p class="camp-lead">Three steps to being confident with GitHub, open to every profession in government. Advent of Code is the "do it" part: a fun, low-stakes way to practise.</p>
+      <ol class="camp-steps">
+        <li class="camp-step"><a href="#non-nerds"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-book"/></svg></span><span class="camp-k">1. Learn it</span><span class="camp-d">The click-by-click guide for non-nerds, and the skills you already have.</span></a></li>
+        <li class="camp-step"><a href="#steps"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span class="camp-k">2. Do it</span><span class="camp-d">Advent of Code in the open: your own repo, a commit a day, a green tick, a review.</span></a></li>
+        <li class="camp-step"><a href="#prove"><span class="camp-icon" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="camp-k">3. Prove it</span><span class="camp-d">A free GitHub certification through Get Tech Certified, until 31 December.</span></a></li>
+      </ol>
+      <ul class="camp-chips" aria-label="Linked initiatives">
+        <li><svg aria-hidden="true"><use href="#i-bot"/></svg>One Big Thing 2026: AI in Action</li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Secure by default</li>
+        <li><svg aria-hidden="true"><use href="#i-people"/></svg>Every profession welcome</li>
+      </ul>
     </div>
   </section>
 
@@ -274,6 +296,47 @@
         <ul><li>Guidance and standards, reviewed and published</li><li>Glossaries, data dictionaries and code lists</li><li>Meeting notes and decision logs</li><li>Requests through issue forms instead of an inbox</li><li>Team planning on a Project board</li></ul></div>
     </div>
     <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/08-review-and-collaborate.md">Step 8: every feature, what it's like at work, and how to review click by click</a></p>
+  </section>
+
+  <section id="prove" aria-labelledby="prove-h">
+    <div class="section-head reveal"><div><h2 id="prove-h">Prove it: get certified</h2><p>Once you've done a few days, turn what you've learnt into a recognised certificate. It's free for public servants until 31 December 2026.</p></div></div>
+    <div class="prove-grid">
+      <article class="glass prove-card main reveal"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-badge"/></svg><h3>GitHub certifications through Get Tech Certified</h3>
+        <p><a href="https://governmentdigitalanddatahub.campaign.gov.uk/learn/get-tech-certified/software-engineering/">Get Tech Certified 2026</a> is run by the Government Digital Service. It offers free learning and certification pathways to people across the UK public sector, including civil servants, local government and the NHS, from 1 October to 31 December 2026. You don't need a tech role. Register with your work email address.</p>
+        <p>Its software engineering list includes Microsoft's GitHub certifications:</p>
+        <ul class="certs">
+          <li><strong>GH-900 GitHub Foundations</strong> <span class="lvl">Start here</span> Repos, commits, branches, pull requests: everything you'll have practised in December.</li>
+          <li><strong>GH-300 GitHub Copilot</strong> <span class="lvl">AI in Action</span> Using an AI coding assistant well, outside the puzzles.</li>
+          <li><strong>GH-200 GitHub Actions</strong> <span class="lvl">Automation</span> The automatic checks behind your green tick.</li>
+          <li><strong>GH-500 GitHub Advanced Security</strong> <span class="lvl">Cyber</span> Secret scanning, dependency alerts and code scanning.</li>
+        </ul>
+        <p class="note">Each course sets its own registration, voucher and exam deadlines, so check them early. Don't leave it until the last week of December.</p></article>
+      <article class="glass prove-card reveal"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-bot"/></svg><h3>One Big Thing 2026: AI in Action</h3>
+        <p>This year's <a href="https://moderncivilservice.campaign.gov.uk/">One Big Thing</a> runs from October 2026 to February 2027 and is about putting AI to work. In most departments that means a team workshop, so check your intranet for your department's plan.</p>
+        <p>For anyone who codes, an AI coding assistant is AI in action. Keep it out of the puzzles, use it on your own work afterwards, and GH-300 proves you can use it well.</p></article>
+      <article class="glass prove-card reveal"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-shield"/></svg><h3>Secure by default</h3>
+        <p>The template teaches safe habits from day 1: no secrets in code, inputs kept out of git, automatic dependency updates and pinned actions. That's the same thinking the new Government Cyber Profession is building across government.</p>
+        <p>Want to go further? GH-500 covers GitHub's security features, and Get Tech Certified has a whole cyber security section.</p></article>
+    </div>
+  </section>
+
+  <section id="professions" aria-labelledby="prof-h">
+    <div class="section-head reveal"><div><h2 id="prof-h">For every profession</h2><p>GitHub isn't just for developers. It's a place to keep work, see its history, propose changes and get them reviewed. Here's what it can do for your profession.</p></div></div>
+    <ul class="profs">
+      <li class="glass prof reveal"><h3>Digital and data</h3><p>Make it your everyday tool, and become one of the reviewers and approvers your teams need.</p></li>
+      <li class="glass prof reveal"><h3>Cyber and security</h3><p>Review changes for anything that shouldn't be public, and switch on secret scanning and dependency alerts.</p></li>
+      <li class="glass prof reveal"><h3>Analysis</h3><p>Reproducible analysis: code, a written method and tests together, so anyone can rerun your numbers.</p></li>
+      <li class="glass prof reveal"><h3>Policy</h3><p>Draft guidance in the open, keep every version, and take comments through issues instead of an inbox.</p></li>
+      <li class="glass prof reveal"><h3>Project delivery</h3><p>Issues and project boards make the plan visible: who's doing what, what's blocked and what's done.</p></li>
+      <li class="glass prof reveal"><h3>Finance</h3><p>Version-controlled models and scripts give you a clear record of who changed what, when and why.</p></li>
+      <li class="glass prof reveal"><h3>Commercial</h3><p>Check what code government already has before funding a new build, in the <a href="https://cyberdudeuk.github.io/github-repos-asset-catalogue/">GitHub Repos Asset Catalogue</a>.</p></li>
+      <li class="glass prof reveal"><h3>Communication</h3><p>Publish simple web pages with GitHub Pages, with every change reviewed before it goes live.</p></li>
+      <li class="glass prof reveal"><h3>Knowledge and information management</h3><p>Full version history, open formats and a clear owner for every file.</p></li>
+      <li class="glass prof reveal"><h3>Science and engineering</h3><p>Share code and models so others can check, reuse and build on your work.</p></li>
+      <li class="glass prof reveal"><h3>HR and operational delivery</h3><p>Turn checklists and repeat requests into issue templates that people fill in the same way every time.</p></li>
+      <li class="glass prof reveal"><h3>Low-code and no-code builders</h3><p>Keep exported solutions, flows and scripts in a repository, so changes are versioned, reviewed and easy to roll back.</p></li>
+    </ul>
+    <p class="reveal">Don't see yours? Every profession is welcome. Ask in <strong>#all-dsit-aoc</strong> and we'll work out what fits.</p>
   </section>
 
   <section id="daily" aria-labelledby="daily-h">

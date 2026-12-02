@@ -173,3 +173,42 @@ def test_the_menu_hides_before_it_can_push_the_theme_button_off_the_bar():
     css = (ROOT / "site" / "style.css").read_text()
     m = re.search(r"@media \(max-width: (\d+)px\) \{ nav\.top \{ display: none; \} \}", css)
     assert m and int(m.group(1)) >= 1240, m and m.group(1)
+
+
+def test_the_campaign_runs_learn_do_prove_and_links_each_part():
+    """The overarching campaign is 'Learn it. Do it. Prove it.' (2 Dec 2026); each part must lead somewhere real."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    camp = html[html.find('id="campaign"'):]
+    camp = camp[:camp.find("</section>")]
+    assert "Learn it." in camp and "Do it." in camp and "Prove it." in camp
+    for target in ("#non-nerds", "#steps", "#prove"):
+        assert f'href="{target}"' in camp and f'id="{target[1:]}"' in html, target
+    assert html.find('id="campaign"') < html.find('id="about"')   # straight after the hero
+
+
+def test_prove_it_names_the_certifications_and_the_closing_date():
+    html = (ROOT / "site" / "index.html").read_text()
+    prove = html[html.find('id="prove"'):]
+    prove = prove[:prove.find("</section>")]
+    for needed in ("31 December 2026", "One Big Thing", "get-tech-certified"):
+        assert needed in prove, needed
+    certs = prove[prove.find('class="certs"'):prove.find("</ul>", prove.find('class="certs"'))]
+    for cert in ("GH-900 GitHub Foundations", "GH-300 GitHub Copilot", "GH-200 GitHub Actions", "GH-500 GitHub Advanced Security"):
+        assert f"<strong>{cert}</strong>" in certs, cert
+
+
+def test_every_profession_section_lists_more_than_just_digital():
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    sec = html[html.find('id="professions"'):]
+    sec = sec[:sec.find("</section>")]
+    assert len(re.findall(r'class="glass prof reveal"', sec)) >= 10
+
+
+def test_the_menu_never_grows_past_seven_items():
+    """Each extra menu item risks pushing the theme button off the bar (see the 1240px check)."""
+    import re
+    html = (ROOT / "site" / "index.html").read_text()
+    nav = html[html.find('<nav class="top"'):html.find("</nav>")]
+    assert len(re.findall(r"<li>", nav)) <= 7
