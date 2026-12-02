@@ -1,6 +1,6 @@
 # Step 7: going further (optional)
 
-[Back to the steps](../README.md#the-steps) · Previous: [Share and get help](06-share-and-get-help.md)
+[Back to the steps](../README.md#the-steps) · Previous: [Share and get help](06-share-and-get-help.md) · Next: [Review, approve and collaborate](08-review-and-collaborate.md)
 
 These are the habits you'll use on real government repositories. Advent of Code is a safe place to practise them.
 

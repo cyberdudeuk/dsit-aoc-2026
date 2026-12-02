@@ -26,6 +26,7 @@
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+<symbol id="i-review" viewBox="0 0 32 32"><path d="M5 5h15a3 3 0 013 3v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5v19a3 3 0 003 3h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 11h9M9 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20.5 22l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-avatar" viewBox="0 0 120 120">
 <circle cx="60" cy="60" r="56" fill="#ffd36e"/><circle cx="60" cy="60" r="56" fill="none" stroke="#8a5a00" stroke-width="3"/>
 <path d="M22 50c4-22 22-34 40-34s34 12 38 32c-8-8-20-12-38-12s-31 5-40 14z" fill="#6b4a2b"/>
@@ -43,7 +44,7 @@
   <div class="bar glass">
     <a class="brand" href="#main"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg>DSIT AoC 2026</a>
     <nav class="top" aria-label="On this page"><ul>
-      <li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#skills">Your skills</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">GitHub, explained</a></li><li><a href="#daily">Daily routine</a></li><li><a href="#rules">Rules</a></li><li><a href="#faq">Questions</a></li>
+      <li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#skills">Your skills</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">SharePoint analogy</a></li><li><a href="#review">Review</a></li><li><a href="#faq">Questions</a></li>
     </ul></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span><span class="visually-hidden"> theme: switch</span></button>
   </div>
@@ -57,7 +58,7 @@
       <p class="lead">A friendly, step-by-step start with GitHub for everyone in <strong>#all-dsit-aoc</strong>. No experience needed, nothing to install, and nothing to pay.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/cyberdudeuk/dsit-aoc-2026/generate">Use the template <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn secondary" href="#steps"><svg aria-hidden="true"><use href="#i-play"/></svg> See the 7 steps</a>
+        <a class="btn secondary" href="#steps"><svg aria-hidden="true"><use href="#i-play"/></svg> See the 8 steps</a>
       </div>
       <p class="unlock" id="unlock" aria-live="off">Puzzles unlock daily from 1 December, at 5am UK time.</p>
     </div>
@@ -124,8 +125,8 @@
 
   <section id="steps" aria-labelledby="steps-h">
     <div class="section-head reveal">
-      <div><h2 id="steps-h">Seven short steps</h2><p>Take them in order. Tick each one off as you go: your progress stays in this browser.</p></div>
-      <div class="progress"><div class="track" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="fill"></div></div><small id="progress-label">0 of 7 steps done</small></div>
+      <div><h2 id="steps-h">Eight short steps</h2><p>Take them in order. Tick each one off as you go: your progress stays in this browser.</p></div>
+      <div class="progress"><div class="track" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="fill"></div></div><small id="progress-label">0 of 8 steps done</small></div>
     </div>
     <ol class="steps">
       <li class="glass step reveal">
@@ -176,13 +177,21 @@
         <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/06-share-and-get-help.md">Read step 6<span class="visually-hidden">: Share and get help</span></a><span class="badge">2 min</span>
           <label><input type="checkbox" value="6"> Done</label></div>
       </li>
-      <li class="glass step wide reveal">
+      <li class="glass step reveal">
         <div class="icon" style="color:var(--gold)"><svg aria-hidden="true"><use href="#i-branch"/></svg></div>
         <span class="num">Step 7</span>
         <h3>Going further</h3>
         <p>Branches, pull requests and code review, the habits you'll use on real government repos.</p>
         <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/07-going-further.md">Read step 7<span class="visually-hidden">: Going further</span></a><span class="badge">Optional</span>
           <label><input type="checkbox" value="7"> Done</label></div>
+      </li>
+      <li class="glass step reveal">
+        <div class="icon" style="color:var(--accent-2)"><svg aria-hidden="true"><use href="#i-review"/></svg></div>
+        <span class="num">Step 8</span>
+        <h3>Review, approve and collaborate</h3>
+        <p>Become a reviewer: comment, suggest, approve. Then use GitHub for guidance, glossaries and team planning too.</p>
+        <div class="foot"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/08-review-and-collaborate.md">Read step 8<span class="visually-hidden">: Review, approve and collaborate</span></a><span class="badge">15 min</span>
+          <label><input type="checkbox" value="8"> Done</label></div>
       </li>
     </ol>
   </section>
@@ -213,6 +222,19 @@
       </div>
     </div>
     <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/github-for-sharepoint-users.md">Read the full comparison, with the differences that matter</a></p>
+  </section>
+
+  <section id="review" aria-labelledby="rev-h">
+    <div class="section-head reveal"><div><h2 id="rev-h">Review, approve and collaborate</h2><p>Teams need more people who can review and approve. You don't have to be a developer: most reviews ask whether it's clear, does what it says, and has nothing in it that shouldn't be public.</p></div></div>
+    <div class="rev-grid">
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-2)"><use href="#i-review"/></svg> Review in five clicks</h3>
+        <ol><li>Open the pull request and read its description</li><li><b>Files changed</b>: like Track Changes, side by side</li><li>Hover over a line, press <b>+</b>, add a comment</li><li>Use a <b>suggestion</b> for small fixes, accepted with one click</li><li><b>Review changes</b> → Approve, Comment or Request changes</li></ol></div>
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent-3)"><use href="#i-shield"/></svg> It's like clearance</h3>
+        <dl><dt>Pull request</dt><dd>A draft sent for clearance</dd><dt>Approve</dt><dd>Signing it off</dd><dt>Request changes</dt><dd>Sending it back with comments</dd><dt>Branch protection</dt><dd>Nothing goes out without clearance</dd><dt>CODEOWNERS</dt><dd>The named approver for each area</dd></dl></div>
+      <div class="glass rev reveal"><h3 class="pill"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-chat"/></svg> Not just for code</h3>
+        <ul><li>Guidance and standards, reviewed and published</li><li>Glossaries, data dictionaries and code lists</li><li>Meeting notes and decision logs</li><li>Requests through issue forms instead of an inbox</li><li>Team planning on a Project board</li></ul></div>
+    </div>
+    <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/08-review-and-collaborate.md">Step 8: every feature, what it's like at work, and how to review click by click</a></p>
   </section>
 
   <section id="daily" aria-labelledby="daily-h">
