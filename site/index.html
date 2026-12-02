@@ -26,6 +26,15 @@
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+<symbol id="i-avatar" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="56" fill="#ffd36e"/><circle cx="60" cy="60" r="56" fill="none" stroke="#8a5a00" stroke-width="3"/>
+<path d="M22 50c4-22 22-34 40-34s34 12 38 32c-8-8-20-12-38-12s-31 5-40 14z" fill="#6b4a2b"/>
+<circle cx="42" cy="60" r="13" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="78" cy="60" r="13" fill="#fff" stroke="#1d2b3a" stroke-width="4"/>
+<path d="M55 60h10" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M29 58l-8-3M91 58l8-3" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="44" cy="61" r="4.5" fill="#1d2b3a"/><circle cx="80" cy="61" r="4.5" fill="#1d2b3a"/><circle cx="46" cy="59" r="1.5" fill="#fff"/><circle cx="82" cy="59" r="1.5" fill="#fff"/>
+<path d="M42 84c10 10 26 10 36 0" fill="none" stroke="#1d2b3a" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="30" cy="80" r="6" fill="#f59e9e" opacity=".55"/><circle cx="90" cy="80" r="6" fill="#f59e9e" opacity=".55"/>
+</symbol>
 </svg>
 <div class="liquid" aria-hidden="true"><span></span><span></span><span></span></div>
 <canvas class="snow" aria-hidden="true"></canvas>
@@ -34,7 +43,7 @@
   <div class="bar glass">
     <a class="brand" href="#main"><svg aria-hidden="true" style="color:var(--accent)"><use href="#i-tree"/></svg>DSIT AoC 2026</a>
     <nav class="top" aria-label="On this page"><ul>
-      <li><a href="#steps">Steps</a></li><li><a href="#sharepoint">GitHub, explained</a></li><li><a href="#daily">Daily routine</a></li><li><a href="#rules">Rules</a></li><li><a href="#faq">Questions</a></li>
+      <li><a href="#non-nerds">Non-nerds guide</a></li><li><a href="#steps">Steps</a></li><li><a href="#sharepoint">GitHub, explained</a></li><li><a href="#daily">Daily routine</a></li><li><a href="#rules">Rules</a></li><li><a href="#faq">Questions</a></li>
     </ul></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span><span class="visually-hidden"> theme: switch</span></button>
   </div>
@@ -52,6 +61,12 @@
       </div>
       <p class="unlock" id="unlock" aria-live="off">Puzzles unlock daily from 1 December, at 5am UK time.</p>
     </div>
+    <div class="hero-side">
+      <a class="nn-card glass" href="#non-nerds">
+        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="A friendly smiley face with glasses"><use href="#i-avatar"/></svg>
+        <span class="nn-title"><span class="nn-pre">GitHub for</span> <s class="nn-struck">Dummies</s> <span class="ink" aria-label="non-nerds">non-Nerds</span></span>
+        <span class="nn-sub">The click-by-click guide. No commands, no jargon. <span class="nn-go">Start here →</span></span>
+      </a>
     <figure style="margin:0">
       <svg class="garland" viewBox="10 90 520 145" role="img" aria-labelledby="g-t g-d">
         <title id="g-t">Your commit history, drawn as a festive garland</title>
@@ -70,6 +85,27 @@
       </svg>
       <figcaption class="visually-hidden">Each bauble is one commit. The lower loop is a branch merged back through a pull request.</figcaption>
     </figure>
+    </div>
+  </section>
+
+  <section id="non-nerds" class="nn" aria-labelledby="nn-h">
+    <div class="glass nn-wrap">
+      <div class="nn-head reveal">
+        <svg class="avatar big" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-avatar"/></svg>
+        <div><h2 id="nn-h">GitHub for <s class="nn-struck">Dummies</s> <span class="ink">non-Nerds</span></h2>
+        <p>Click by click, no commands, about 30 minutes, once. If you can use SharePoint, you can do this. You'll need a browser, your phone for a sign-in code, and a cup of tea.</p></div>
+      </div>
+      <ol class="nn-steps">
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">1</span><div><h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Make your GitHub account</h3><p>github.com/signup → email → password → username → the code GitHub emails you. Then turn on two-factor sign-in under <b>Settings</b>.</p></div><span class="badge">10 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">2</span><div><h3><svg aria-hidden="true"><use href="#i-template"/></svg>Get your copy of the starter kit</h3><p>On the guide's page press <b>Use this template</b> → <b>Create a new repository</b>. Name it <code>advent-of-code-2026</code>, leave it Public, press <b>Create</b>.</p></div><span class="badge">2 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">3</span><div><h3><svg aria-hidden="true"><use href="#i-cloud"/></svg>Open it in your browser</h3><p>Green <b>Code</b> button → <b>Codespaces</b> → <b>Create codespace on main</b>. Like Office on the web: nothing to install.</p></div><span class="badge">3 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">4</span><div><h3><svg aria-hidden="true"><use href="#i-tree"/></svg>Do the puzzle</h3><p>Open today's puzzle at adventofcode.com. Your input goes in the <code>inputs</code> folder and is never shared.</p></div><span class="badge">Your pace</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">5</span><div><h3><svg aria-hidden="true"><use href="#i-folder"/></svg>Save your work, the git way</h3><p><b>Source Control</b> icon → type a note like <i>Day 1 part 1</i> → <b>Commit</b> (save a version) → <b>Sync Changes</b> (send it to GitHub).</p></div><span class="badge">1 min</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">6</span><div><h3><svg aria-hidden="true"><use href="#i-loop"/></svg>Look for the green tick</h3><p>On github.com open the <b>Actions</b> tab. Green tick: all good. Red cross: click it, or ask in #all-dsit-aoc.</p></div><span class="badge">30 sec</span></li>
+        <li class="nn-step reveal"><span class="nn-n" aria-hidden="true">7</span><div><h3><svg aria-hidden="true"><use href="#i-chat"/></svg>Switch off, then say hello</h3><p><b>Codespaces</b> (bottom left) → <b>Stop</b>. Then post your repo link in #all-dsit-aoc.</p></div><span class="badge">1 min</span></li>
+      </ol>
+      <p class="reveal"><a href="https://github.com/cyberdudeuk/dsit-aoc-2026/blob/main/docs/00-github-for-non-nerds.md">The full click-by-click guide, with every button named</a></p>
+    </div>
   </section>
 
   <section id="steps" aria-labelledby="steps-h">
