@@ -89,7 +89,8 @@ def copy_of_template(tmp_path, remote):
 def test_make_it_mine_tidies_a_participants_copy(tmp_path):
     copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
     removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
-    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
+    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "tests/test_template.py",
+                            "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
     assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
     assert (copy / "solutions" / "day01" / "solution.py").read_text() == "mine"      # their work is untouched
     assert (copy / "inputs" / "day01.txt").exists() and (copy / "docs").is_dir()
@@ -239,3 +240,17 @@ def unlock_message(iso):
 def test_the_countdown_stops_after_the_twelfth_puzzle(iso, expected):
     # Defect: the countdown promised a new puzzle every day to 25 December, but there have been 12 since 2025
     assert unlock_message(iso).startswith(expected)
+
+
+def test_a_participants_copy_passes_its_own_tests(tmp_path):
+    # Defect: from 2 December, a copy tidied by make_it_mine.py kept the guide's own checks, which read site/;
+    # site/ was gone, so 19 tests failed and the copy showed a red cross on day 1
+    copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
+    (copy / "solutions" / "day01" / "solution.py").unlink()
+    (copy / "solutions" / "day01").rmdir()
+    load_make_it_mine().make_it_mine(copy, "Sam", "Python")
+    # Fail here, rather than run this file again inside the copy (which would recurse)
+    assert not (copy / "tests" / "test_template.py").exists(), "the guide's own checks were left in the copy"
+    run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=copy,
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout[-2000:]
