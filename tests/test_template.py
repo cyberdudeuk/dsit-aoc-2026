@@ -90,7 +90,8 @@ def copy_of_template(tmp_path, remote):
 def test_make_it_mine_tidies_a_participants_copy(tmp_path):
     copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
     removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
-    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "tests/test_template.py",
+    assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", ".github/workflows/offline-copies.yml",
+                            "site", "tests/test_template.py", "scripts/build_offline.py", "requirements-offline.txt",
                             "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
     assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
     assert (copy / "solutions" / "day01" / "solution.py").read_text() == "mine"      # their work is untouched
@@ -306,3 +307,43 @@ def test_every_dated_line_has_a_real_date_and_plain_replacement_text():
     for ends, after in pairs:
         assert re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", ends), ends
         assert after.strip() and "<" not in after and "&lt;" not in after
+
+
+def load_build_offline():
+    spec = importlib.util.spec_from_file_location("build_offline", ROOT / "scripts" / "build_offline.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_offline_copy_is_one_file_with_everything_inline():
+    # Defect: the SharePoint copies were made by hand and drifted from the live page after #14 merged
+    import datetime
+    html = load_build_offline().build_html(ROOT / "site", datetime.date(2026, 12, 4))
+    assert not re.search(r'(?:src|href)="(?!https?:|#|data:|mailto:)', html)       # nothing left to fetch
+    assert html.count("Content-Security-Policy") == 1 and "script-src 'unsafe-inline'" in html
+    assert "connect-src" not in html and "default-src 'none'" in html               # still no network at all
+    assert "function unlockMessage(now)" in html and "function isOver(ends, now)" in html
+    assert "built 4 December 2026" in html and 'href="https://cyberdudeuk.github.io/dsit-aoc-2026/"' in html
+    assert html.count("<script>") == 2 and "</script" not in html.split("<script>")[2].rsplit("</script>", 1)[0]
+
+
+def test_the_offline_copy_refuses_a_page_it_cannot_inline(tmp_path):
+    # Negative check: if the page's structure changes, the build stops rather than shipping a broken copy
+    site = tmp_path / "site"
+    shutil.copytree(ROOT / "site", site)
+    page = site / "index.html"
+    page.write_text(page.read_text().replace('<script src="app.js"></script>', '<script src="main.js"></script>'))
+    with pytest.raises(SystemExit):
+        load_build_offline().build_html(site, __import__("datetime").date(2026, 12, 4))
+
+
+def test_the_offline_workflow_only_runs_in_the_guide_repo_and_pins_everything():
+    text = (ROOT / ".github" / "workflows" / "offline-copies.yml").read_text()
+    assert "if: github.repository == 'cyberdudeuk/dsit-aoc-2026'" in text
+    assert "permissions:\n  contents: read" in text
+    uses = re.findall(r"uses: (\S+)", text)
+    assert uses and all(re.fullmatch(r"[\w-]+/[\w-]+@[0-9a-f]{40}", u) for u in uses), uses
+    assert "--require-hashes" in text
+    reqs = (ROOT / "requirements-offline.txt").read_text()
+    assert reqs.count("==") == reqs.count("--hash=sha256:") >= 2
