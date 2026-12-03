@@ -40,18 +40,26 @@
   });
   update();
 
-  // Next puzzle unlock: 05:00 UK time, which is 05:00 UTC in December
-  var out = document.getElementById("unlock");
-  function tick() {
-    var now = new Date();
-    if (now.getUTCMonth() !== 11 || now.getUTCDate() > 25) { out.textContent = "Puzzles unlock daily from 1 December, at 5am UK time."; return; }
-    var next = new Date(Date.UTC(now.getUTCFullYear(), 11, now.getUTCDate(), 5, 0, 0));
-    if (next <= now) next = new Date(next.getTime() + 864e5);
-    var s = Math.floor((next - now) / 1000);
+  // Next puzzle unlock: 05:00 UK time, which is 05:00 UTC in December.
+  // Advent of Code has had 12 puzzles since 2025 (1 to 12 December); the DSIT challenge runs to 20 December.
+  function unlockMessage(now) {
+    var y = now.getUTCFullYear(), d = now.getUTCDate();
+    if (now.getUTCMonth() !== 11) return "Puzzles unlock daily from 1 December, at 5am UK time.";
+    var lastUnlock = Date.UTC(y, 11, 12, 5, 0, 0);
+    if (now.getTime() >= lastUnlock) {
+      return d <= 20
+        ? "All 12 puzzles are out. The DSIT challenge runs until 20 December, so there's still time to catch up."
+        : "The DSIT challenge has finished. All 12 puzzles stay online, so you can keep going at your own pace.";
+    }
+    var next = Date.UTC(y, 11, d, 5, 0, 0);
+    if (next <= now.getTime()) next += 864e5;
+    var s = Math.floor((next - now.getTime()) / 1000);
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     function two(n) { return (n < 10 ? "0" : "") + n; }
-    out.textContent = "Next puzzle unlocks in " + two(h) + ":" + two(m) + ":" + two(sec) + " (5am UK time).";
+    return "Next puzzle unlocks in " + two(h) + ":" + two(m) + ":" + two(sec) + " (5am UK time).";
   }
+  var out = document.getElementById("unlock");
+  function tick() { out.textContent = unlockMessage(new Date()); }
   tick(); setInterval(tick, 1000);
 
   // Terminal walkthrough: types the daily routine, line by line
