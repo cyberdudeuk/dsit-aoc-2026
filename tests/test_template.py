@@ -212,3 +212,30 @@ def test_the_menu_never_grows_past_seven_items():
     html = (ROOT / "site" / "index.html").read_text()
     nav = html[html.find('<nav class="top"'):html.find("</nav>")]
     assert len(re.findall(r"<li>", nav)) <= 7
+
+
+def unlock_message(iso):
+    """Run the page's own unlockMessage for a moment in time, with Node (preinstalled on GitHub's runners)."""
+    node = shutil.which("node")
+    if not node:
+        pytest.fail("Node is needed to check the countdown")
+    src = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+    start = src.index("function unlockMessage(now)")
+    end = src.index("\n  }\n", start) + 4
+    script = src[start:end] + f"\nprocess.stdout.write(unlockMessage(new Date({iso!r})));"
+    return subprocess.run([node, "-e", script], capture_output=True, text=True, check=True).stdout
+
+
+@pytest.mark.parametrize("iso, expected", [
+    ("2026-11-30T12:00:00Z", "Puzzles unlock daily from 1 December"),
+    ("2026-12-01T04:00:00Z", "Next puzzle unlocks in 01:00:00"),
+    ("2026-12-11T06:00:00Z", "Next puzzle unlocks in 23:00:00"),
+    ("2026-12-12T04:59:59Z", "Next puzzle unlocks in 00:00:01"),
+    ("2026-12-12T05:00:00Z", "All 12 puzzles are out"),
+    ("2026-12-20T23:00:00Z", "All 12 puzzles are out"),
+    ("2026-12-21T00:00:00Z", "The DSIT challenge has finished"),
+    ("2027-01-05T12:00:00Z", "Puzzles unlock daily from 1 December"),
+])
+def test_the_countdown_stops_after_the_twelfth_puzzle(iso, expected):
+    # Defect: the countdown promised a new puzzle every day to 25 December, but there have been 12 since 2025
+    assert unlock_message(iso).startswith(expected)
