@@ -63,6 +63,17 @@
   tick(); setInterval(tick, 1000);
 
   // Terminal walkthrough: types the daily routine, line by line
+  // Dated lines: an element with data-ends="YYYY-MM-DD" switches to its data-after text once that UK date has passed.
+  // UK time is UTC from November to March, so the switch is at midnight UTC on the following day.
+  function isOver(ends, now) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ends || "");
+    if (!m) return false;
+    return now.getTime() >= Date.UTC(+m[1], +m[2] - 1, +m[3] + 1, 0, 0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ends][data-after]"), function (el) {
+    if (isOver(el.getAttribute("data-ends"), new Date())) el.textContent = el.getAttribute("data-after");
+  });
+
   var term = document.getElementById("term");
   var lines = [
     ["prompt", "$ python scripts/new_day.py 1"],

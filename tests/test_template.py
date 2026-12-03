@@ -1,5 +1,6 @@
 """Checks on the template itself, so a change to it can't quietly break what participants rely on."""
 import importlib.util
+import re
 import shutil
 import subprocess
 import sys
@@ -254,3 +255,54 @@ def test_a_participants_copy_passes_its_own_tests(tmp_path):
     run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=copy,
                          capture_output=True, text=True)
     assert run.returncode == 0, run.stdout[-2000:]
+
+def is_over(ends, iso):
+    """Run the page's own isOver for a date and a moment in time, with Node."""
+    node = shutil.which("node")
+    if not node:
+        pytest.fail("Node is needed to check the dated lines")
+    src = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+    start = src.index("function isOver(ends, now)")
+    end = src.index("\n  }\n", start) + 4
+    script = src[start:end] + f"\nprocess.stdout.write(String(isOver({ends!r}, new Date({iso!r}))));"
+    return subprocess.run([node, "-e", script], capture_output=True, text=True, check=True).stdout == "true"
+
+
+@pytest.mark.parametrize("ends, iso, over", [
+    ("2026-12-31", "2026-12-31T23:59:59Z", False),
+    ("2026-12-31", "2027-01-01T00:00:00Z", True),
+    ("2026-12-20", "2026-12-20T12:00:00Z", False),
+    ("2026-12-20", "2026-12-21T00:00:00Z", True),
+    ("2027-02-26", "2027-02-27T00:00:01Z", True),
+    ("not a date", "2030-01-01T00:00:00Z", False),
+])
+def test_a_dated_line_switches_the_day_after_it_ends(ends, iso, over):
+    # Defect: dated lines (20 December, 31 December, 26 February) stayed in the present tense after they passed
+    assert is_over(ends, iso) is over
+
+
+STALE_PRONE = [
+    ("2026-12-31", "A free GitHub certification through Get Tech Certified, until 31 December."),
+    ("2026-12-20", "runs"),
+    ("2026-12-31", "It's free for public servants until 31 December 2026."),
+    ("2026-12-31", "offers"),
+    ("2026-12-31", "Each course sets its own registration, voucher and exam deadlines"),
+    ("2027-02-26", "runs"),
+]
+
+
+@pytest.mark.parametrize("ends, words", STALE_PRONE)
+def test_every_line_that_names_a_closing_date_changes_by_itself(ends, words):
+    # Defect: dated lines stayed in the present tense after their date had passed
+    html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'data-ends="' + ends + r'" data-after="[^"<>]+">' + re.escape(words), html), words
+
+
+def test_every_dated_line_has_a_real_date_and_plain_replacement_text():
+    # Defect guard: a mistyped date would silently never switch; markup in data-after would be shown as text
+    html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    pairs = re.findall(r'data-ends="([^"]*)" data-after="([^"]*)"', html)
+    assert len(pairs) == html.count("data-ends=") >= 6
+    for ends, after in pairs:
+        assert re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", ends), ends
+        assert after.strip() and "<" not in after and "&lt;" not in after
