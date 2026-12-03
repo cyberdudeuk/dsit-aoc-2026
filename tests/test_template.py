@@ -347,3 +347,13 @@ def test_the_offline_workflow_only_runs_in_the_guide_repo_and_pins_everything():
     assert "--require-hashes" in text
     reqs = (ROOT / "requirements-offline.txt").read_text()
     assert reqs.count("==") == reqs.count("--hash=sha256:") >= 2
+
+
+def test_feedback_is_three_questions_and_asks_for_nothing_personal():
+    # Finding 10: impact measured without tracking; a public form must never ask for personal details
+    form = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feedback.yml").read_text()
+    assert len(re.findall(r"^  - type: (?:dropdown|textarea|input|checkboxes)$", form, re.M)) == 3
+    labels = " ".join(re.findall(r"^      label: (.+)$", form, re.M)).lower()
+    assert not any(w in labels for w in ("name", "email", "team", "department", "grade"))
+    html = (ROOT / "site" / "index.html").read_text()
+    assert 'issues/new?template=feedback.yml"' in html
