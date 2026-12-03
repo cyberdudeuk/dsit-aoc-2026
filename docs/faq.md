@@ -23,6 +23,8 @@ Advent of Code [asks people not to use AI to solve the puzzles](https://adventof
 **The Actions tab shows a red cross.**
 Open the failed run and look for the first test marked `FAILED`. Fix it and push again. A brand-new day's tests are skipped (shown as `s`), not failed, until you add the worked example.
 
+If the failures are all in `tests/test_template.py`, your copy kept the guide's own checks, which look for the guide's web page. Copies made before 4 December could do this. Delete that one file, then commit and push: `git rm tests/test_template.py`, `git commit -m "Remove the guide's own checks"`, `git push`.
+
 **Codespaces says I've used my allowance.**
 Stop or delete old codespaces at [github.com/codespaces](https://github.com/codespaces). The allowance resets each month. Until then, you can still edit files in the browser: press `.` on your repository page to open a lightweight editor that doesn't count against the allowance.
 
