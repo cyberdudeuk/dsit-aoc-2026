@@ -1,0 +1,38 @@
+name: Build the offline copies
+
+# Builds the guide page as one self-contained HTML file and an A4 PDF, for colleagues who can't reach GitHub Pages,
+# and attaches both to the run (open the run, then Artifacts). Runs only in the guide's own repository;
+# make_it_mine.py also removes this file from a participant's copy.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/build_offline.py", "requirements-offline.txt", ".github/workflows/offline-copies.yml"]
+  pull_request:
+    paths: ["site/**", "scripts/build_offline.py", "requirements-offline.txt", ".github/workflows/offline-copies.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'cyberdudeuk/dsit-aoc-2026'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the PDF printer, pinned by hash
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --require-hashes --no-deps -r requirements-offline.txt
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Build the HTML and PDF
+        run: .venv/bin/python scripts/build_offline.py --out offline
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dsit-aoc-2026-offline-copies
+          path: offline/
+          if-no-files-found: error
+          retention-days: 90

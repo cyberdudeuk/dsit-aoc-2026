@@ -3,7 +3,7 @@
 Run it once, straight after you create your repository from the template (step 2 of the guide). It:
 - replaces README.md with a short README about your solutions (the guide stays in docs/);
 - removes the files that only make sense in the guide's own repository: the help forms, the guide's web page
-  (site/) and the workflow that publishes it, the checks on the guide itself (tests/test_template.py), CONTRIBUTING.md, CODE_OF_CONDUCT.md and SECURITY.md;
+  (site/), the workflows that publish it and build its offline copies, the offline-copy builder, the checks on the guide itself (tests/test_template.py), CONTRIBUTING.md, CODE_OF_CONDUCT.md and SECURITY.md;
 - keeps everything you need: docs/, inputs/, solutions/, scripts/, tests/ and the automatic checks.
 
 It refuses to run in the guide's own repository, and it never deletes anything in solutions/ or inputs/.
@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "cyberdudeuk/dsit-aoc-2026"
-GUIDE_ONLY = [".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", "site", "tests/test_template.py",
+GUIDE_ONLY = [".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", ".github/workflows/offline-copies.yml", "site",
+              "tests/test_template.py", "scripts/build_offline.py", "requirements-offline.txt",
               "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"]
 
 README = """# {name}'s Advent of Code 2026

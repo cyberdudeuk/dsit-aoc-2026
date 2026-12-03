@@ -75,6 +75,17 @@ site/              the guide's web page (make_it_mine.py removes it from your co
 
 The template uses Python because it's free, widely used in government and quick to start with. Use any language you like: keep the same `inputs/` and `solutions/dayNN/` layout and replace the test command in `.github/workflows/tests.yml`.
 
+## How we'll know it helped
+
+The guide tracks no one, so it counts things that need no tracking:
+
+- **Copies made from the template.** Repositories created with **Use this template**, where their owners make them public.
+- **Activity in `#all-dsit-aoc`.** Posts and solutions shared, counted by hand, not by a bot.
+- **Certifications.** Numbers from the Get Tech Certified team, if they can share them.
+- **The [three-question feedback form](https://github.com/cyberdudeuk/dsit-aoc-2026/issues/new?template=feedback.yml).** How far people got, and whether they'd use GitHub at work.
+
+These are proxies. They show reach and intent, not skill.
+
 ## Effort and cost
 
 - **For you:** about 30 minutes to get set up, then a few minutes a day on git on top of the puzzle.

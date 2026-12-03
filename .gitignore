@@ -19,3 +19,6 @@ venv/
 .DS_Store
 .idea/
 *.swp
+
+# Offline copies of the guide page, built by scripts/build_offline.py
+offline/
