@@ -1,0 +1,36 @@
+name: Tell us how it went
+description: Three quick questions, so we know whether the guide helped. Takes a minute.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking part. This form is public, so please don't include your name, team, email address or anything else personal.
+  - type: dropdown
+    id: how-far
+    attributes:
+      label: How far did you get?
+      options:
+        - I read the guide
+        - I made my own repository
+        - I solved at least one puzzle in the open
+        - I solved several and got green ticks
+        - I've started or passed a GitHub certification
+    validations:
+      required: true
+  - type: dropdown
+    id: at-work
+    attributes:
+      label: Would you now use GitHub in your day job?
+      options:
+        - "Yes"
+        - Maybe, with some help
+        - Not yet
+    validations:
+      required: true
+  - type: textarea
+    id: one-thing
+    attributes:
+      label: One thing that would have made it easier
+      description: Optional. A step that confused you, something missing, or something that worked well.
