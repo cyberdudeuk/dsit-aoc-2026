@@ -1,0 +1,31 @@
+name: Post the leaderboard
+
+# Posts the DSIT private leaderboard to #all-dsit-aoc each morning in December, in the guide's own repository only.
+# Switched off until AOC_SESSION and SLACK_WEBHOOK_URL (secrets) and AOC_LEADERBOARD_ID (variable) are added.
+# make_it_mine.py removes this file from a participant's copy.
+on:
+  schedule:
+    - cron: "17 8 1-21 12 *"   # 08:17 UK time, 1 to 21 December: the DSIT challenge runs 1 to 20 December
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    if: github.repository == 'cyberdudeuk/dsit-aoc-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Post
+        run: python scripts/leaderboard_post.py
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          AOC_LEADERBOARD_ID: ${{ vars.AOC_LEADERBOARD_ID }}
