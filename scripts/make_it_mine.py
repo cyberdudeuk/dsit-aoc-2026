@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "cyberdudeuk/dsit-aoc-2026"
-GUIDE_ONLY = [".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", ".github/workflows/offline-copies.yml", "site",
+GUIDE_ONLY = [".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", ".github/workflows/offline-copies.yml",
+              ".github/workflows/leaderboard.yml", "scripts/leaderboard_post.py", "tests/test_leaderboard_post.py", "site",
               "tests/test_template.py", "scripts/build_offline.py", "requirements-offline.txt",
               "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"]
 

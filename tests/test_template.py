@@ -91,6 +91,7 @@ def test_make_it_mine_tidies_a_participants_copy(tmp_path):
     copy = copy_of_template(tmp_path, "https://github.com/someone/aoc-2026.git")
     removed = load_make_it_mine().make_it_mine(copy, "Sam", "Python")
     assert set(removed) == {".github/ISSUE_TEMPLATE", ".github/workflows/pages.yml", ".github/workflows/offline-copies.yml",
+                            ".github/workflows/leaderboard.yml", "scripts/leaderboard_post.py", "tests/test_leaderboard_post.py",
                             "site", "tests/test_template.py", "scripts/build_offline.py", "requirements-offline.txt",
                             "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"}
     assert "Sam's Advent of Code 2026" in (copy / "README.md").read_text()
