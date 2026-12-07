@@ -1,6 +1,6 @@
 # DSIT Advent of Code 2026: code in the open
 
-A step-by-step starter for people in DSIT and across government taking part in [Advent of Code 2026](https://adventofcode.com/2026). Join in on Slack in `#all-dsit-aoc`.
+A step-by-step starter for people in DSIT and across government taking part in [Advent of Code 2026](https://adventofcode.com/2026). Join in on Slack in [`#all-dsit-aoc`](https://dsitaoc.slack.com/archives/C0837KX20P2), where the channel's **Handbook** tab has this guide in short.
 
 **Prefer a web page?** The same guide, with a progress checklist: [cyberdudeuk.github.io/dsit-aoc-2026](https://cyberdudeuk.github.io/dsit-aoc-2026/).
 
