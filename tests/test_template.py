@@ -357,3 +357,12 @@ def test_feedback_is_three_questions_and_asks_for_nothing_personal():
     assert not any(w in labels for w in ("name", "email", "team", "department", "grade"))
     html = (ROOT / "site" / "index.html").read_text()
     assert 'issues/new?template=feedback.yml"' in html
+
+
+def test_daily_routine_says_where_the_terminal_is_and_what_success_looks_like():
+    """Defect, Dec 2026: a first-time participant was stuck on 4.1 because it said "run in the terminal" without
+    saying how to open one in Codespaces or what should appear. Keep both in the step."""
+    doc = (ROOT / "docs" / "04-daily-routine.md").read_text()
+    step = doc[doc.index("## 4.1"):doc.index("## 4.2")]
+    for needed in ("New Terminal", "Made solutions/day01/solution.py", "If it didn't work"):
+        assert needed in step, f"4.1 no longer says: {needed}"
