@@ -367,3 +367,15 @@ def test_daily_routine_says_where_the_terminal_is_and_what_success_looks_like():
     step = doc[doc.index("## 4.1"):doc.index("## 4.2")]
     for needed in ("New Terminal", "Made solutions/day01/solution.py", "If it didn't work"):
         assert needed in step, f"4.1 no longer says: {needed}"
+
+
+SLACK_CHANNEL = "https://dsitaoc.slack.com/archives/C0837KX20P2"
+
+
+@pytest.mark.parametrize("path", ["site/index.html", "README.md", "docs/06-share-and-get-help.md"])
+def test_guide_links_to_the_slack_channel_but_never_publishes_an_invite(path):
+    """Dec 2026: the guide named #all-dsit-aoc but never linked to it or said how to join. Keep the link, and keep
+    shared invite links off this public repository: publishing one lets anyone join, which is the organisers' call."""
+    text = (ROOT / path).read_text()
+    assert SLACK_CHANNEL in text, f"{path} no longer links to #all-dsit-aoc"
+    assert "shared_invite" not in text and "join.slack.com" not in text, f"{path} publishes a Slack invite link"
